@@ -188,6 +188,7 @@
       b.addEventListener('click', function () {
         var u = getUser(b.getAttribute('data-email'));
         if (!u) return;
+        setSession(u.email);
         enterApp(u);
         toast(u.name + '님, 다시 만나서 반가워요!');
       });
