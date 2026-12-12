@@ -1114,7 +1114,9 @@
         toast('복사하지 못했어요. 주소창의 링크를 복사해 주세요.');
       });
     };
-    if (navigator.share) {
+    /* 휴대폰처럼 공유 시트가 확실한 환경에서만 네이티브 공유를 쓰고, 데스크톱은 복사로 안내합니다. */
+    var mobileShare = !!navigator.share && (navigator.maxTouchPoints > 0 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || ''));
+    if (mobileShare) {
       try {
         navigator.share({ title: '1학년 학습 놀이터', text: text, url: url }).catch(function (err) {
           if (err && err.name === 'AbortError') return; /* 사용자가 공유를 취소 */
