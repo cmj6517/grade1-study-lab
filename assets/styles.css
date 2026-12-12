@@ -88,6 +88,7 @@ img, svg { max-width: 100%; }
 }
 .share-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(239, 90, 56, .18); }
 .share-btn:focus-visible { outline: 3px solid #ffd0bf; outline-offset: 2px; }
+.share-btn .short { display: none; }
 
 .user-chip { display: flex; align-items: center; gap: 8px; }
 .lv-badge {
@@ -622,7 +623,14 @@ body.modal-open { overflow: hidden; }
   .brand-mark { width: 40px; height: 40px; border-radius: 13px; font-size: 20px; }
   .brand-text strong { font-size: 15.5px; }
   .brand-text small { font-size: 10.5px; }
-  .share-btn { font-size: 12px; padding: 8px 12px; }
+  .share-btn { font-size: 12px; padding: 7px 11px; }
+  .share-btn .full { display: none; }
+  .share-btn .short { display: inline; }
+  .brand-text strong { font-size: 14px; white-space: nowrap; }
+  .brand-text small { display: none; }
+  .user-name { display: none; }
+  .head-right .link-btn { display: none; }
+  .head-inner { gap: 8px; }
   .user-chip { gap: 5px; }
   .user-name { font-size: 13px; max-width: 5.2em; }
   .link-btn { font-size: 11.5px; padding: 4px; }
@@ -663,10 +671,10 @@ body.modal-open { overflow: hidden; }
   .alpha-card { width: 118px; height: 118px; font-size: 60px; }
   .seq-chip { min-width: 52px; font-size: 21px; }
   .word-card { font-size: 16px; }
-  .invite-inner { flex-wrap: wrap; }
-  .invite-inner p { font-size: 13.5px; flex: 1 1 100%; order: 2; }
-  .invite-inner .btn { order: 3; }
-  .invite-close { order: 1; margin-left: auto; }
+  .invite-inner { flex-wrap: wrap; gap: 8px; }
+  .invite-inner p { font-size: 13.5px; flex: 1 1 auto; min-width: 0; }
+  .invite-inner .btn { order: 4; }
+  .invite-close { margin-left: 0; }
   .modal-panel { max-height: 92vh; }
   .modal-body { padding: 16px; }
   .result-foot .btn { flex: 1 1 100%; }
