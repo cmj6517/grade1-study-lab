@@ -1,0 +1,12 @@
+{
+  "name": "grade1-study-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "1학년 학습 놀이터 — 초등 1학년 국어·영어·수학 동적 문제 · 약점 분석 · 부모님 이메일 리포트 · 레벨업 파트너 캐릭터",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

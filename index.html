@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1학년 학습 놀이터 · 국어·영어·수학 (약점 분석)</title>
+<meta name="description" content="초등 1학년 국어·영어·수학을 매번 새 문제로 풀고, 과목·단원별 약점을 분석해 부모님께 리포트를 보내 드리는 학습 놀이터. 레벨업 파트너 캐릭터와 함께 공부해요.">
+<meta name="theme-color" content="#ff7a5c">
+<meta property="og:title" content="1학년 학습 놀이터 · 국어·영어·수학">
+<meta property="og:description" content="15문항 · 매번 새 문제 · 단원별 약점 분석 · 부모님 이메일 리포트 · 레벨업 파트너 캐릭터">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a5c'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle'%3E%F0%9F%8E%92%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" id="brandLink">
+      <span class="brand-mark">🎒</span>
+      <span class="brand-text">
+        <strong>1학년 학습 놀이터</strong>
+        <small>국어 · 영어 · 수학</small>
+      </span>
+    </a>
+    <div class="head-right">
+      <button class="share-btn" id="shareTopBtn" type="button">👋 친구들과 함께 풀어보자!</button>
+      <div class="user-chip" id="userChip" hidden>
+        <span class="lv-badge" id="lvBadge">Lv.1</span>
+        <span class="user-name" id="userNameChip"></span>
+        <button class="link-btn" id="logoutBtn" type="button">로그아웃</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="invite-banner" id="inviteBanner" hidden>
+  <div class="wrap invite-inner">
+    <span class="invite-emoji">🎉</span>
+    <p><b id="inviteName">친구</b>가 함께 풀어보자고 초대했어요!</p>
+    <button class="btn btn-small btn-primary" id="inviteGo" type="button">나도 풀어보기</button>
+    <button class="invite-close" id="inviteClose" type="button" aria-label="초대 배너 닫기">✕</button>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============================================================ 회원가입 · 로그인 -->
+  <section id="screen-auth" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-visual">
+        <span class="eyebrow">초등 1학년 · 국어 · 영어 · 수학</span>
+        <h1>매일 조금씩,<br><em>즐겁게</em> 자라는 1학년</h1>
+        <p class="lede">매번 새로 만들어지는 15문제로 국어·영어·수학을 풀어 보고, 어느 단원이 아직 헷갈리는지 부모님께 그대로 알려 드려요. 문제를 풀수록 파트너 캐릭터가 한 명씩 늘어나요.</p>
+        <ul class="chips">
+          <li>15문항 · 약 8분</li>
+          <li>과목당 5문항</li>
+          <li>단원별 약점 분석</li>
+          <li>부모님 이메일 리포트</li>
+          <li>레벨업 캐릭터 6종</li>
+        </ul>
+        <div class="auth-chars" id="authChars"></div>
+        <p class="auth-chars-note">Lv.1 <b>피카링</b>부터 Lv.6 <b>루나</b>까지 — 학습할수록 친구가 늘어나요.</p>
+      </div>
+
+      <div class="card auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab is-on" data-tab="signup" role="tab">회원가입</button>
+          <button type="button" class="auth-tab" data-tab="login" role="tab">로그인</button>
+        </div>
+
+        <form id="signupForm" novalidate>
+          <label for="suName">학생 이름 / 닉네임 <span class="req">필수</span></label>
+          <input id="suName" type="text" maxlength="12" autocomplete="nickname" placeholder="예: 지우">
+          <label for="suEmail">이메일 (아이디) <span class="req">필수</span></label>
+          <input id="suEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+          <label for="suParent">부모님 이메일 <span class="label-hint">리포트 받을 곳 · 나중에 바꿀 수 있어요</span></label>
+          <input id="suParent" type="email" inputmode="email" autocomplete="email" placeholder="parent@example.com">
+          <label for="suPw">비밀번호 <span class="label-hint">4자 이상 · 이 브라우저에만 저장</span></label>
+          <input id="suPw" type="password" minlength="4" autocomplete="new-password" placeholder="1234">
+          <p class="field-error" id="signupError" hidden></p>
+          <button class="btn btn-primary btn-block" id="signupBtn" type="submit">가입하고 시작하기</button>
+        </form>
+
+        <form id="loginForm" novalidate hidden>
+          <label for="liEmail">이메일 (아이디)</label>
+          <input id="liEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
+          <label for="liPw">비밀번호</label>
+          <input id="liPw" type="password" autocomplete="current-password" placeholder="1234">
+          <p class="field-error" id="loginError" hidden></p>
+          <button class="btn btn-primary btn-block" id="loginBtn" type="submit">로그인</button>
+        </form>
+
+        <div class="profiles" id="savedProfiles" hidden>
+          <div class="profiles-title">이 브라우저에 저장된 프로필로 바로 시작</div>
+          <div class="profile-list" id="savedList"></div>
+        </div>
+
+        <p class="privacy">이메일과 비밀번호는 <b>이 브라우저(localStorage)</b>에만 저장되고 서버로 보내지 않아요. 부모님 리포트를 보낼 때만 부모님 이메일 주소를 사용합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================== 대시보드 -->
+  <section id="screen-home" class="screen" hidden>
+    <div class="home-top">
+      <div class="home-greet">
+        <span class="eyebrow" id="homeEyebrow">오늘의 학습</span>
+        <h1><span id="homeName">친구</span>야, 오늘도 반가워!</h1>
+        <p class="lede">하고 싶은 학습을 고르고 시작해 보세요. 문제는 매번 새로 만들어져요.</p>
+      </div>
+      <div class="home-actions">
+        <button class="btn btn-ghost btn-small" id="homeShareBtn" type="button">👋 친구 초대</button>
+        <button class="btn btn-ghost btn-small" id="homeLogoutBtn" type="button">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div class="card start-card">
+        <div class="partner-box" id="partnerBox"></div>
+        <div class="mode-label">학습 모드 선택</div>
+        <div class="mode-list" id="modeList"></div>
+        <button class="btn btn-primary btn-block btn-start" id="startBtn" type="button">학습 시작하기 🚀</button>
+        <div class="recent-line" id="homeRecent"></div>
+      </div>
+
+      <div class="side-col">
+        <div class="card level-card" id="levelCard"></div>
+        <div class="card visits-card" id="visitsCard"></div>
+      </div>
+    </div>
+
+    <div class="card dex-card" id="dexCard"></div>
+  </section>
+
+  <!-- ==================================================================== 문제 -->
+  <section id="screen-quiz" class="screen" hidden>
+    <div class="quiz-top">
+      <div class="test-meta" id="qIndex">1 / 15</div>
+      <div class="test-progress"><span id="qProgressBar"></span></div>
+      <div class="test-timer">⏱ <span id="qTimer">0:00</span></div>
+    </div>
+
+    <div class="quiz-layout">
+      <div class="card q-card">
+        <div class="q-head">
+          <span class="q-subject" id="qSubject"></span>
+          <span class="q-unit" id="qUnit"></span>
+        </div>
+        <p class="q-stem" id="qStem"></p>
+        <div class="q-visual" id="qVisual"></div>
+        <div class="opts" id="qOptions"></div>
+        <div class="q-foot">
+          <button class="btn btn-ghost" id="quitBtn" type="button">그만하기</button>
+          <button class="btn btn-primary" id="nextBtn" type="button" disabled>다음 문제 →</button>
+        </div>
+      </div>
+      <aside class="quiz-side" id="quizSide"></aside>
+    </div>
+  </section>
+
+  <!-- ==================================================================== 결과 -->
+  <section id="screen-result" class="screen" hidden>
+    <div id="resultRoot"></div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>1학년 학습 놀이터 · 초등 1학년 국어·영어·수학 연습용 학습 도구입니다.</p>
+    <p>학습 기록은 이 브라우저에만 저장되고, 리포트는 입력한 부모님 이메일로만 보내 드려요.</p>
+  </div>
+</footer>
+
+<!-- ================================================================ 레벨업 -->
+<div class="modal" id="levelModal" hidden>
+  <div class="modal-panel lv-panel" role="dialog" aria-modal="true" aria-label="레벨업 축하">
+    <div class="lv-sparkles" aria-hidden="true"><span>✨</span><span>⭐</span><span>✨</span><span>💫</span><span>⭐</span></div>
+    <div id="levelModalBody"></div>
+  </div>
+</div>
+
+<!-- ============================================================ 리포트 미리보기 -->
+<div class="modal" id="reportModal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="부모님 리포트 미리보기">
+    <div class="modal-head">
+      <h2>부모님 리포트 미리보기</h2>
+      <button type="button" id="reportModalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="reportModalBody"></div>
+    <div class="modal-foot">
+      <button type="button" id="reportCopyBtn">텍스트로 복사</button>
+      <button type="button" id="reportPrintBtn">인쇄 / PDF</button>
+      <button type="button" data-close="1">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="/assets/engine.js"></script>
+<script src="/assets/characters.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>
