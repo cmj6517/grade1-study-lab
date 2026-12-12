@@ -662,7 +662,9 @@ body.modal-open { overflow: hidden; }
   .cmp-table th, .cmp-table td { padding: 8px 4px; }
   .home-top { padding: 18px 0 12px; }
   .home-greet h1 { font-size: 23px; }
-  .partner-box { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .partner-box { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .partner-box .bubble { width: 100%; }
+  .partner-box .partner-art { align-self: center; }
   .bubble::before { display: none; }
   .quiz-partner { flex-direction: row; }
   .calc-line { font-size: 32px; gap: 8px; }
