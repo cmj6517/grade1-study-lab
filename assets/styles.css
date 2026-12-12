@@ -405,6 +405,7 @@ input:focus { outline: none; border-color: var(--coral); background: #fff; box-s
   border: 3px solid #c8e1ff; font-size: 76px; font-weight: 900; color: #2f6db3;
   letter-spacing: 2px;
 }
+.greet-scene { font-size: 62px; line-height: 1; padding: 6px 0; animation: floaty 3.6s ease-in-out infinite; }
 .swatch { width: 120px; height: 120px; border-radius: 26px; border: 3px solid #eadfd0; box-shadow: inset 0 0 0 6px rgba(255,255,255,.55); }
 .word-cards { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 460px; }
 .word-card {
@@ -490,7 +491,7 @@ input:focus { outline: none; border-color: var(--coral); background: #fff; box-s
 .cmp-diff.flat { color: var(--muted); }
 .cmp-foot { font-size: 13px; color: var(--muted); margin-top: 12px; }
 .trend-wrap { margin-top: 8px; }
-.trend { width: 100%; height: auto; }
+.trend { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
 .axis-text { font-size: 11px; fill: #a99e92; font-family: inherit; }
 .point-text { font-size: 12px; fill: #b08b70; font-weight: 800; font-family: inherit; }
 .point-text.is-last { fill: var(--coral-deep); font-size: 14px; }

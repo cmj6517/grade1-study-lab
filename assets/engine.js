@@ -609,15 +609,15 @@
   }
 
   var GREETINGS = [
-    { en: 'Good morning!', ko: '좋은 아침이에요!', scene: '아침에 일어나 가족에게 인사할 때', bad: ['Good night!', 'Thank you!', 'Goodbye!'] },
-    { en: 'Goodbye!', ko: '안녕히 가세요!', scene: '친구와 헤어질 때', bad: ['Hello!', 'Good morning!', "I'm sorry."] },
-    { en: 'Thank you!', ko: '고마워요!', scene: '친구가 우산을 빌려주었을 때', bad: ["I'm sorry.", 'Good night!', 'How are you?'] },
-    { en: "I'm sorry.", ko: '미안해요.', scene: '친구의 신발을 밟았을 때', bad: ['Thank you!', 'Nice to meet you.', 'Good morning!'] },
-    { en: 'Good night!', ko: '잘 자요!', scene: '밤에 잠자리에 들 때', bad: ['Good morning!', 'Hello!', 'Excuse me.'] },
-    { en: 'Nice to meet you.', ko: '만나서 반가워요.', scene: '처음 만난 친구에게 인사할 때', bad: ['Goodbye!', "I'm sorry.", 'Thank you!'] },
-    { en: "I'm fine, thank you.", ko: '잘 지내요, 고마워요.', scene: '친구가 “How are you?”라고 물었을 때', bad: ["I'm sorry.", 'Good night!', 'Nice to meet you.'] },
-    { en: 'Excuse me.', ko: '실례합니다.', scene: '사람들 사이를 지나갈 때', bad: ['Thank you!', 'Good night!', 'How are you?'] },
-    { en: 'See you tomorrow!', ko: '내일 만나!', scene: '오늘 헤어지며 내일 다시 만날 때', bad: ['Good morning!', 'Thank you!', "I'm sorry."] }
+    { en: 'Good morning!', ko: '좋은 아침이에요!', scene: '아침에 일어나 가족에게 인사할 때', emoji: '🌅', bad: ['Good night!', 'Thank you!', 'Goodbye!'] },
+    { en: 'Goodbye!', ko: '안녕히 가세요!', scene: '친구와 헤어질 때', emoji: '👋', bad: ['Hello!', 'Good morning!', "I'm sorry."] },
+    { en: 'Thank you!', ko: '고마워요!', scene: '친구가 우산을 빌려주었을 때', emoji: '🙏', bad: ["I'm sorry.", 'Good night!', 'How are you?'] },
+    { en: "I'm sorry.", ko: '미안해요.', scene: '친구의 신발을 밟았을 때', emoji: '😢', bad: ['Thank you!', 'Nice to meet you.', 'Good morning!'] },
+    { en: 'Good night!', ko: '잘 자요!', scene: '밤에 잠자리에 들 때', emoji: '🌙', bad: ['Good morning!', 'Hello!', 'Excuse me.'] },
+    { en: 'Nice to meet you.', ko: '만나서 반가워요.', scene: '처음 만난 친구에게 인사할 때', emoji: '🤝', bad: ['Goodbye!', "I'm sorry.", 'Thank you!'] },
+    { en: "I'm fine, thank you.", ko: '잘 지내요, 고마워요.', scene: '친구가 “How are you?”라고 물었을 때', emoji: '🙂', bad: ["I'm sorry.", 'Good night!', 'Nice to meet you.'] },
+    { en: 'Excuse me.', ko: '실례합니다.', scene: '사람들 사이를 지나갈 때', emoji: '🙋', bad: ['Thank you!', 'Good night!', 'How are you?'] },
+    { en: 'See you tomorrow!', ko: '내일 만나!', scene: '오늘 헤어지며 내일 다시 만날 때', emoji: '📅', bad: ['Good morning!', 'Thank you!', "I'm sorry."] }
   ];
 
   function genGreeting() {
@@ -626,7 +626,7 @@
       var opts = shuffle([item.en].concat(item.bad.slice(0, 3)));
       return {
         stem: '<b>' + esc(item.scene) + '</b>에 알맞은 영어 표현을 골라 보세요.',
-        visual: '<div class="bubble">' + esc(item.en) + '</div>',
+        visual: '<div class="greet-scene">' + esc(item.emoji || '💬') + '</div>',
         options: opts.map(function (o) { return { html: '<b>' + esc(o) + '</b>', label: o }; }),
         answerIndex: opts.indexOf(item.en),
         explanation: '이때는 <b>‘' + esc(item.en) + '’</b>라고 해요.<br>뜻: ‘' + esc(item.ko) + '’'

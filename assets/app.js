@@ -1106,15 +1106,23 @@
     var text = (withScore && state.result)
       ? name + '님이 초등 1학년 국·영·수 퀴즈에서 ' + state.result.score + '점을 받았어요! 같이 풀어보자!'
       : name + '님이 초등 1학년 국·영·수 퀴즈에 초대했어요! 같이 풀어보자!';
+    var doCopy = function () {
+      copyText(text + '\n' + url).then(function () {
+        toast('초대 문구를 복사했어요! 친구에게 붙여넣기만 하면 돼요 😊');
+      }).catch(function () {
+        toast('복사하지 못했어요. 주소창의 링크를 복사해 주세요.');
+      });
+    };
     if (navigator.share) {
-      navigator.share({ title: '1학년 학습 놀이터', text: text, url: url }).catch(function () { /* 사용자가 취소 */ });
-      return;
+      try {
+        navigator.share({ title: '1학년 학습 놀이터', text: text, url: url }).catch(function (err) {
+          if (err && err.name === 'AbortError') return; /* 사용자가 공유를 취소 */
+          doCopy();
+        });
+        return;
+      } catch (e) { /* 공유를 쓸 수 없으면 복사로 */ }
     }
-    copyText(text + '\n' + url).then(function () {
-      toast('초대 문구를 복사했어요! 친구에게 붙여넣기만 하면 돼요 😊');
-    }).catch(function () {
-      toast('복사하지 못했어요. 주소창의 링크를 복사해 주세요.');
-    });
+    doCopy();
   }
 
   /* ------------------------------------------------------------------ 레벨업 모달 */
