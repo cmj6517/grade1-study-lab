@@ -356,6 +356,7 @@ input:focus { outline: none; border-color: var(--coral); background: #fff; box-s
   font-size: 20px; font-weight: 800; color: var(--ink); cursor: pointer;
   transition: transform .12s ease, border-color .12s ease, background .12s ease, box-shadow .12s ease;
   overflow-wrap: anywhere;
+  word-break: keep-all;
 }
 .opt:hover { border-color: #ffc9b3; background: #fff; transform: translateY(-1px); }
 .opt:focus-visible { outline: 3px solid #ffd0bf; outline-offset: 2px; }
@@ -609,8 +610,10 @@ body.modal-open { overflow: hidden; }
   .home-grid { grid-template-columns: minmax(0, 1fr); }
   .result-grid { grid-template-columns: minmax(0, 1fr); }
   .quiz-layout { grid-template-columns: minmax(0, 1fr); }
-  .quiz-side { position: static; order: -1; }
-  .quiz-partner { padding: 10px 12px; }
+  .quiz-side { position: static; order: -1; gap: 0; }
+  .quiz-partner { padding: 8px 10px; gap: 8px; border-radius: 16px; }
+  .quiz-partner .partner-art.sm svg { width: 46px; height: 46px; }
+  .quiz-progress-info { display: none; }
   .dex-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sum-card { grid-template-columns: minmax(0, 1fr); }
   .sum-partner { max-width: none; }
