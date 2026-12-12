@@ -109,6 +109,8 @@
     book: '<rect x="18" y="22" width="64" height="58" rx="6" fill="#42a5f5"/><rect x="24" y="26" width="52" height="50" rx="4" fill="#fff8e1"/><path d="M50 26v50" stroke="#42a5f5" stroke-width="4"/><path d="M30 40h14M30 50h14M56 40h14M56 50h14" stroke="#b0bec5" stroke-width="3"/>',
     school: '<rect x="20" y="42" width="60" height="44" fill="#ffd54f"/><path d="M14 42l36-24 36 24z" fill="#ef6c00"/><rect x="44" y="62" width="16" height="24" fill="#8d6e63"/><rect x="28" y="50" width="12" height="10" fill="#e3f2fd"/><rect x="62" y="50" width="12" height="10" fill="#e3f2fd"/>',
     umbrella: '<path d="M10 54a40 40 0 0 1 80 0z" fill="#ef5350"/><path d="M10 54a40 40 0 0 1 80 0" fill="none" stroke="#c62828" stroke-width="3"/><path d="M50 54v26a10 10 0 0 0 20 0" stroke="#8d6e63" stroke-width="6" fill="none" stroke-linecap="round"/>',
+    sea: '<path d="M8 58q14 -12 28 0t28 0 28 0v16q-14 12 -28 0t-28 0 -28 0z" fill="#4fc3f7"/><path d="M8 44q14 -10 28 0t28 0 28 0" stroke="#81d4fa" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="70" cy="26" r="8" fill="#ffd54f"/>',
+    kimchi: '<ellipse cx="50" cy="66" rx="34" ry="16" fill="#e0e0e0"/><path d="M20 60q8 -22 30 -22t30 22q-8 12 -30 12t-30 -12z" fill="#d84315"/><path d="M32 52q10 -8 22 -6M28 62q14 -6 30 -2" stroke="#ff8a65" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M42 40q4 -10 14 -12" stroke="#8bc34a" stroke-width="5" fill="none" stroke-linecap="round"/>',
     cloud: '<circle cx="36" cy="52" r="18" fill="#e1f5fe"/><circle cx="62" cy="50" r="22" fill="#e1f5fe"/><circle cx="48" cy="38" r="16" fill="#e1f5fe"/><rect x="26" y="56" width="48" height="16" rx="8" fill="#e1f5fe"/>',
     sun: '<circle cx="50" cy="50" r="24" fill="#ffca28"/><g stroke="#ffb300" stroke-width="6" stroke-linecap="round"><path d="M50 8v10M50 82v10M8 50h10M82 50h10M20 20l7 7M73 73l7 7M80 20l-7 7M27 73l-7 7"/></g>',
     moon: '<path d="M62 12a40 40 0 1 0 24 66A32 32 0 0 1 62 12z" fill="#ffe082"/><circle cx="52" cy="34" r="4" fill="#ffd54f" opacity="0.8"/><circle cx="66" cy="54" r="3" fill="#ffd54f" opacity="0.8"/>',
@@ -176,7 +178,7 @@
     { w: '책상', x: '책쌍', hint: '책을 올려놓고 공부하는 가구예요.', icon: 'book', alt: '책 그림', note: '‘상’에는 받침 ‘ㅇ’이 있어요. ‘쌍’은 뜻이 다른 낱말이에요.' },
     { w: '학교', x: '학꾜', hint: '친구들과 함께 공부하러 가는 곳이에요.', icon: 'school', alt: '학교 그림', note: '‘교’는 세게 소리 내지 않고 ‘교’로 써요. ‘꾜’는 틀린 표기예요.' },
     { w: '사과', x: '사꽈', hint: '빨갛고 동그란 과일이에요.', icon: 'apple', alt: '사과 그림', note: '‘과’는 ‘ㄱ+ㅘ’로 써요. 세게 소리 내는 ‘꽈’로 쓰지 않아요.' },
-    { w: '바다', x: '바당', hint: '넓고 파란 물이 있는 곳이에요.', icon: 'cloud', alt: '바다 그림', note: '‘다’에는 받침이 없어요. ‘당’은 받침 ‘ㅇ’이 붙은 다른 말이에요.' },
+    { w: '바다', x: '바당', hint: '넓고 파란 물이 있는 곳이에요.', icon: 'sea', alt: '바다 그림', note: '‘다’에는 받침이 없어요. ‘당’은 받침 ‘ㅇ’이 붙은 다른 말이에요.' },
     { w: '우산', x: '우싼', hint: '비가 올 때 머리 위로 펼쳐요.', icon: 'umbrella', alt: '우산 그림', note: '‘산’은 ‘ㅅ’으로 시작해요. ‘싼’처럼 세게 쓰지 않아요.' },
     { w: '구름', x: '구럼', hint: '하늘에 둥실둥실 떠 있어요.', icon: 'cloud', alt: '구름 그림', note: '‘름’은 ‘ㄹ+ㅡ+ㅁ’이에요. ‘럼’은 ‘ㄹ+ㅓ+ㅁ’이라 달라요.' },
     { w: '호랑이', x: '호랑히', hint: '줄무늬가 있고 용감한 동물이에요.', icon: 'tiger', alt: '호랑이 그림', note: '‘이’에는 받침이 없어요. ‘히’로 쓰지 않아요.' },
@@ -184,7 +186,7 @@
     { w: '딸기', x: '딸끼', hint: '빨갛고 작은 과일이에요.', icon: 'strawberry', alt: '딸기 그림', note: '‘기’에는 받침이 없어요. ‘끼’처럼 세게 쓰지 않아요.' },
     { w: '나비', x: '나피', hint: '꽃 사이를 팔랑팔랑 날아다녀요.', icon: 'butterfly', alt: '나비 그림', note: '‘비’는 ‘ㅂ’소리로 시작하는 ‘비’예요. ‘피’와 달라요.' },
     { w: '운동장', x: '운동짱', hint: '학교에서 친구들과 뛰어노는 넓은 곳이에요.', icon: 'school', alt: '운동장 그림', note: '‘장’에는 받침 ‘ㅇ’이 있어요. ‘짱’처럼 세게 쓰지 않아요.' },
-    { w: '김치', x: '김취', hint: '빨갛고 매운 우리나라 반찬이에요.', icon: 'flowerpot', alt: '김치 그림', note: '‘치’에는 받침이 없어요. ‘취’는 다른 글자예요.' }
+    { w: '김치', x: '김취', hint: '빨갛고 매운 우리나라 반찬이에요.', icon: 'kimchi', alt: '김치 그림', note: '‘치’에는 받침이 없어요. ‘취’는 다른 글자예요.' }
   ];
 
   function genLetter() {
@@ -613,7 +615,7 @@
     { en: "I'm sorry.", ko: '미안해요.', scene: '친구의 신발을 밟았을 때', bad: ['Thank you!', 'Nice to meet you.', 'Good morning!'] },
     { en: 'Good night!', ko: '잘 자요!', scene: '밤에 잠자리에 들 때', bad: ['Good morning!', 'Hello!', 'Excuse me.'] },
     { en: 'Nice to meet you.', ko: '만나서 반가워요.', scene: '처음 만난 친구에게 인사할 때', bad: ['Goodbye!', "I'm sorry.", 'Thank you!'] },
-    { en: "I'm fine, thank you.", ko: '잘 지내요, 고마워요.', scene: '“How are you?”라고 물었을 때 대답', bad: ["I'm sorry.", 'Good night!', 'Nice to meet you.'] },
+    { en: "I'm fine, thank you.", ko: '잘 지내요, 고마워요.', scene: '친구가 “How are you?”라고 물었을 때', bad: ["I'm sorry.", 'Good night!', 'Nice to meet you.'] },
     { en: 'Excuse me.', ko: '실례합니다.', scene: '사람들 사이를 지나갈 때', bad: ['Thank you!', 'Good night!', 'How are you?'] },
     { en: 'See you tomorrow!', ko: '내일 만나!', scene: '오늘 헤어지며 내일 다시 만날 때', bad: ['Good morning!', 'Thank you!', "I'm sorry."] }
   ];
@@ -623,7 +625,7 @@
     if (rnd() < 0.6) {
       var opts = shuffle([item.en].concat(item.bad.slice(0, 3)));
       return {
-        stem: '<b>' + esc(item.scene) + '</b> 알맞은 영어 표현을 골라 보세요.',
+        stem: '<b>' + esc(item.scene) + '</b>에 알맞은 영어 표현을 골라 보세요.',
         visual: '<div class="bubble">' + esc(item.en) + '</div>',
         options: opts.map(function (o) { return { html: '<b>' + esc(o) + '</b>', label: o }; }),
         answerIndex: opts.indexOf(item.en),
@@ -870,17 +872,22 @@
         items.push({ k: k, x: 40 + (items.length * 53) % 300, y: 130 + (items.length % 2) * 18 });
       }
       items = shuffle(items);
+      var perRow = Math.min(5, items.length);
+      var rows = Math.ceil(items.length / perRow);
+      var cell = 78;
+      var vw = perRow * cell + 24;
+      var vh = rows * cell + 20;
       var body = items.map(function (it, idx) {
-        var x = 34 + (idx % 7) * 60;
-        var y = idx < 7 ? 52 : 140;
-        return '<g transform="translate(' + x + ',' + y + ')">' + shapeBody(it.k, 22, SHAPE_COLORS[idx % SHAPE_COLORS.length]) + '</g>';
+        var x = 12 + cell / 2 + (idx % perRow) * cell;
+        var y = 10 + cell / 2 + Math.floor(idx / perRow) * cell;
+        return '<g transform="translate(' + x + ',' + y + ')">' + shapeBody(it.k, 24, SHAPE_COLORS[idx % SHAPE_COLORS.length]) + '</g>';
       }).join('');
       var ansCount = items.filter(function (it) { return it.k === target; }).length;
       var copts = numOptions(ansCount, [1, -1, 2, -2], 4).filter(function (v) { return v > 0; });
       while (copts.length < 4) copts = numOptions(ansCount, [1, -1, 2, -2, 3], 4).filter(function (v) { return v > 0; });
       return {
         stem: '그림 속 <b>' + SHAPE_NAMES[target] + '는 몇 개</b>일까요?',
-        visual: '<svg class="shape-many" viewBox="0 0 400 200" width="400" height="200" role="img" aria-label="여러 도형 그림">' + body + '</svg>',
+        visual: '<svg class="shape-many" viewBox="0 0 ' + vw + ' ' + vh + '" width="' + vw + '" height="' + vh + '" role="img" aria-label="여러 도형 그림">' + body + '</svg>',
         options: copts.map(function (o) { return { html: '<b>' + o + '개</b>', label: o + '개' }; }),
         answerIndex: copts.indexOf(ansCount),
         explanation: SHAPE_NAMES[target] + '만 찾아 세면 <b>' + ansCount + '개</b>예요.<br>다른 모양과 섞여 있으니 하나씩 짚어 보세요.'

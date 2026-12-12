@@ -570,8 +570,8 @@
         };
       })
     };
-    res.badges = badgesOf(res);
     res.weak = weakOf(res);
+    res.badges = badgesOf(res);
     return res;
   }
 
@@ -587,7 +587,7 @@
       }
     });
     if (res.score >= 70 && res.avgSec <= 12) out.push({ emoji: '⚡', label: '빠른 풀이 대장' });
-    if (res.weak.length === 0 && res.total >= 10) out.push({ emoji: '🧠', label: '고른 실력' });
+    if ((res.weak || []).length === 0 && res.total >= 10) out.push({ emoji: '🧠', label: '고른 실력' });
     return out.slice(0, 4);
   }
 
